@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #B10000; /* Tibetan Red */
+  --color-gold: #D4AF37; /* Gold */
+  
+  --color-background-base: #F8FAFC;
+  --color-card-bg: #FFFFFF;
+  
+  --shadow-glow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
+  --shadow-glow-red: 0 4px 20px rgba(177, 0, 0, 0.2);
+  --shadow-nav-glow: 0 10px 30px rgba(177, 0, 0, 0.15);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-background-base);
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.05), transparent 40%);
+}
+
+.glass-card {
+  background-color: var(--color-card-bg);
+  border: 1px solid #f1f5f9;
+  border-radius: 1.5rem; /* 3xl */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.glow-gold {
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.glow-red {
+  box-shadow: var(--shadow-glow-red);
+}
+
+.nav-glow {
+  box-shadow: var(--shadow-nav-glow);
+}
+
+.atmospheric-glow {
+  background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.05), transparent 40%);
+}
+
+.bg-background {
+  background-color: var(--color-background-base);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
