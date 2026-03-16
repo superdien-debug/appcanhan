@@ -13,10 +13,10 @@ interface Task {
 
 const TaskDashboard = ({ onBack }: { onBack: () => void }) => {
   const [tasks, setTasks] = useState<Task[]>([
-    { id: '1', title: 'Send client proposal', deadline: 'Today 16:00', priority: 'High', status: 'pending', category: 'Work' },
-    { id: '2', title: 'Review weekly analytics', deadline: 'Today 18:30', priority: 'Medium', status: 'pending', category: 'Analytics' },
-    { id: '3', title: 'Buy groceries for dinner', deadline: 'Today 20:00', priority: 'Low', status: 'pending', category: 'Personal' },
-    { id: '4', title: 'Morning Workout', deadline: 'Completed', priority: 'Medium', status: 'completed', category: 'Health' },
+    { id: '1', title: 'Gửi bản đề xuất cho khách', deadline: 'Hôm nay 16:00', priority: 'High', status: 'pending', category: 'Công việc' },
+    { id: '2', title: 'Xem báo cáo phân tích tuần', deadline: 'Hôm nay 18:30', priority: 'Medium', status: 'pending', category: 'Phân tích' },
+    { id: '3', title: 'Mua thực phẩm nấu bữa tối', deadline: 'Hôm nay 20:00', priority: 'Low', status: 'pending', category: 'Cá nhân' },
+    { id: '4', title: 'Tập thể dục buổi sáng', deadline: 'Hoàn thành', priority: 'Medium', status: 'completed', category: 'Sức khỏe' },
   ]);
 
   const toggleTask = (id: string) => {
@@ -32,7 +32,7 @@ const TaskDashboard = ({ onBack }: { onBack: () => void }) => {
         <button onClick={onBack} className="p-2.5 glass-card rounded-xl hover:bg-slate-50 transition-colors">
           <ArrowLeft className="w-6 h-6 text-primary" />
         </button>
-        <h1 className="text-xl font-bold text-slate-800">Manager</h1>
+        <h1 className="text-xl font-bold text-slate-800">Công việc</h1>
         <button className="p-2.5 glass-card rounded-xl hover:bg-slate-50 transition-colors">
           <Filter className="w-5 h-5 text-slate-400" />
         </button>
@@ -43,15 +43,15 @@ const TaskDashboard = ({ onBack }: { onBack: () => void }) => {
         {/* Summary Chips */}
         <div className="flex space-x-3 overflow-x-auto pb-2 scrollbar-hide px-2">
           <div className="bg-primary/5 border border-primary/20 px-5 py-2.5 rounded-2xl flex items-center space-x-2 shrink-0 shadow-sm">
-            <span className="text-xs font-bold text-primary tracking-wide">All Tasks</span>
+            <span className="text-xs font-bold text-primary tracking-wide">Tất cả</span>
             <span className="bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-sm">12</span>
           </div>
           <div className="bg-white border border-slate-100 px-5 py-2.5 rounded-2xl flex items-center space-x-2 shrink-0 shadow-sm">
-            <span className="text-xs font-bold text-slate-500 tracking-wide">Personal</span>
+            <span className="text-xs font-bold text-slate-500 tracking-wide">Cá nhân</span>
             <span className="bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded-lg">4</span>
           </div>
           <div className="bg-white border border-slate-100 px-5 py-2.5 rounded-2xl flex items-center space-x-2 shrink-0 shadow-sm">
-            <span className="text-xs font-bold text-slate-500 tracking-wide">Work</span>
+            <span className="text-xs font-bold text-slate-500 tracking-wide">Công việc</span>
             <span className="bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded-lg">8</span>
           </div>
         </div>
@@ -61,7 +61,7 @@ const TaskDashboard = ({ onBack }: { onBack: () => void }) => {
           <section className="space-y-5">
             <div className="flex items-center space-x-2.5 px-2">
               <Clock className="w-4 h-4 text-gold" />
-              <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">Upcoming</h2>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">Sắp tới</h2>
             </div>
             
             <div className="space-y-4">
@@ -95,7 +95,7 @@ const TaskDashboard = ({ onBack }: { onBack: () => void }) => {
                         task.priority === 'Medium' ? 'bg-gold/5 text-gold border-gold/20' :
                         'bg-slate-50 text-slate-400 border-slate-200'
                       }`}>
-                        {task.priority}
+                        {task.priority === 'High' ? 'Cao' : task.priority === 'Medium' ? 'Vừa' : 'Thấp'}
                       </div>
                       <MoreHorizontal className="w-5 h-5 text-slate-300" />
                     </div>
@@ -108,7 +108,7 @@ const TaskDashboard = ({ onBack }: { onBack: () => void }) => {
           <section className="space-y-5 opacity-60">
             <div className="flex items-center space-x-2.5 px-2">
               <CheckCircle2 className="w-4 h-4 text-slate-400" />
-              <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">Completed</h2>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">Đã xong</h2>
             </div>
             
             <div className="space-y-4">

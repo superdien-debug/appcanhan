@@ -21,17 +21,17 @@ const BrainCenter = ({ onBack }: { onBack: () => void }) => {
   };
 
   const skills = [
-    { name: 'Task Management', desc: 'Lập kế hoạch & theo dõi công việc', active: true, icon: Zap },
-    { name: 'Habit Tracking', desc: 'Xây dựng thói quen khoa học', active: true, icon: ShieldCheck },
-    { name: 'AI Brain', desc: 'Phản hồi thông minh & linh hoạt', active: true, icon: Brain },
-    { name: 'Memory', desc: 'Ghi nhớ sở thích & lịch sử', active: false, icon: History },
+    { name: 'Quản lý công việc', desc: 'Lập kế hoạch & theo dõi công việc', active: true, icon: Zap },
+    { name: 'Theo dõi thói quen', desc: 'Xây dựng thói quen khoa học', active: true, icon: ShieldCheck },
+    { name: 'Bộ não AI', desc: 'Phản hồi thông minh & linh hoạt', active: true, icon: Brain },
+    { name: 'Bộ nhớ', desc: 'Ghi nhớ sở thích & lịch sử', active: false, icon: History },
   ];
 
   const stats = [
-    { label: 'Model', value: 'Gemini 2.5 Flash' },
-    { label: 'Intelligence', value: '98/100' },
-    { label: 'Latency', value: '0.4s' },
-    { label: 'Memory Use', value: '1.2 MB' },
+    { label: 'Mô hình', value: 'Gemini 2.5 Flash' },
+    { label: 'Trí tuệ', value: '98/100' },
+    { label: 'Độ trễ', value: '0.4 giây' },
+    { label: 'Bộ nhớ dùng', value: '1.2 MB' },
   ];
 
   return (
@@ -42,10 +42,10 @@ const BrainCenter = ({ onBack }: { onBack: () => void }) => {
           <ArrowLeft className="w-6 h-6 text-primary" />
         </button>
         <div className="flex flex-col items-center">
-          <h1 className="text-xl font-bold text-slate-800 text-center">Brain Center</h1>
+          <h1 className="text-xl font-bold text-slate-800 text-center">Trung tâm Não bộ</h1>
           <div className="flex items-center space-x-1.5 justify-center">
             <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-            <span className="text-[10px] text-primary font-bold uppercase tracking-widest">Optimizing</span>
+            <span className="text-[10px] text-primary font-bold uppercase tracking-widest">Đang tối ưu</span>
           </div>
         </div>
         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
@@ -56,9 +56,9 @@ const BrainCenter = ({ onBack }: { onBack: () => void }) => {
       {/* Navigation Tabs */}
       <div className="px-6 flex space-x-2 relative z-10 mb-6">
         {[
-          { id: 'brain', label: 'Core', icon: Brain },
-          { id: 'skill', label: 'Skills', icon: Zap },
-          { id: 'training', label: 'Train', icon: GraduationCap },
+          { id: 'brain', label: 'Cốt lõi', icon: Brain },
+          { id: 'skill', label: 'Kỹ năng', icon: Zap },
+          { id: 'training', label: 'Huấn luyện', icon: GraduationCap },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -100,7 +100,7 @@ const BrainCenter = ({ onBack }: { onBack: () => void }) => {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-2">
                     <Database className="w-5 h-5 text-gold" />
-                    <h3 className="font-bold text-sm">Neural Connectivity</h3>
+                    <h3 className="font-bold text-sm">Kết nối Thần kinh</h3>
                   </div>
                   <Sparkles className="w-4 h-4 text-primary animate-pulse" />
                 </div>
@@ -115,7 +115,7 @@ const BrainCenter = ({ onBack }: { onBack: () => void }) => {
                     />
                   ))}
                 </div>
-                <p className="text-[10px] text-center text-slate-400 mt-4 font-medium uppercase">Processing Real-time Context</p>
+                <p className="text-[10px] text-center text-slate-400 mt-4 font-medium uppercase">Đang xử lý dữ liệu thời gian thực</p>
               </div>
             </motion.div>
           )}

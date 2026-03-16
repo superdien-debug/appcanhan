@@ -9,6 +9,13 @@ import { Sparkles, Calendar, ListTodo, MessageSquare, ChevronRight, CheckCircle2
 const App = () => {
   const [view, setView] = useState<'home' | 'chat' | 'tasks' | 'habits' | 'brain'>('home');
 
+  const today = new Date().toLocaleDateString('vi-VN', { 
+    weekday: 'long', 
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric' 
+  });
+
   return (
     <div className="bg-background text-slate-800 transition-colors duration-500 min-h-screen">
       <AnimatePresence mode="wait">
@@ -32,15 +39,15 @@ const App = () => {
                     animate={{ opacity: 1, x: 0 }}
                     className="text-4xl font-bold tracking-tight text-primary"
                   >
-                    Tasks
+                    Nhiệm vụ
                   </motion.h1>
                   <motion.p 
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.1 }}
-                    className="text-slate-400 text-xs font-bold uppercase tracking-widest"
+                    className="text-slate-400 text-[10px] font-bold uppercase tracking-widest"
                   >
-                    Monday, March 16
+                    {today}
                   </motion.p>
                 </div>
                 <button className="text-slate-400 hover:text-primary transition-colors">
@@ -58,9 +65,9 @@ const App = () => {
                 <div className="absolute top-6 right-8 opacity-20 group-hover:opacity-40 transition-opacity">
                   <Sparkles className="w-10 h-10 text-gold" />
                 </div>
-                <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-6">Daily Wisdom</p>
+                <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-6">Cảm hứng mỗi ngày</p>
                 <blockquote className="text-xl font-medium leading-relaxed text-slate-800">
-                  "The secret of getting ahead is getting started."
+                  "Bí quyết của sự thành công là bắt đầu ngay bây giờ."
                 </blockquote>
                 <p className="text-gold text-sm mt-6 font-semibold cursor-default">— Mark Twain</p>
               </motion.section>
@@ -73,23 +80,23 @@ const App = () => {
                 className="flex items-center space-x-3 px-2"
               >
                 <div className="w-2 h-2 rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.6)]" />
-                <span className="text-slate-600 text-sm font-medium">3 tasks remaining for your goal today.</span>
+                <span className="text-slate-600 text-sm font-medium">Bạn còn 3 nhiệm vụ cần hoàn thành hôm nay.</span>
               </motion.div>
 
               {/* Today's Plan Preview */}
               <section className="space-y-6">
                 <div className="flex justify-between items-center px-2">
-                  <h2 className="text-xl font-bold text-slate-800">Today's Plan</h2>
+                  <h2 className="text-xl font-bold text-slate-800">Kế hoạch hôm nay</h2>
                   <button className="text-primary text-[11px] font-bold uppercase tracking-widest flex items-center gap-1 hover:gap-2 transition-all">
-                    View All <ChevronRight className="w-4 h-4" />
+                    Xem tất cả <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
 
                 <div className="space-y-4 pb-32">
                   {[
-                    { title: "Send client proposal", time: "16:00", priority: "High" },
-                    { title: "Review weekly analytics", time: "18:30", priority: "Medium" },
-                    { title: "Buy groceries for dinner", time: "20:00", priority: "Low" }
+                    { title: "Gửi bản đề xuất cho khách", time: "16:00", priority: "Cao" },
+                    { title: "Xem báo cáo phân tích tuần", time: "18:30", priority: "Vừa" },
+                    { title: "Mua thực phẩm nấu bữa tối", time: "20:00", priority: "Thấp" }
                   ].map((task, idx) => (
                     <motion.div
                       key={task.title}
@@ -111,8 +118,8 @@ const App = () => {
                         </div>
                       </div>
                       <div className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter border ${
-                        task.priority === 'High' ? 'bg-primary/5 text-primary border-primary/20' :
-                        task.priority === 'Medium' ? 'bg-gold/5 text-gold border-gold/20' :
+                        task.priority === 'Cao' ? 'bg-primary/5 text-primary border-primary/20' :
+                        task.priority === 'Vừa' ? 'bg-gold/5 text-gold border-gold/20' :
                         'bg-slate-50 text-slate-400 border-slate-200'
                       }`}>
                         {task.priority}

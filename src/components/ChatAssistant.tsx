@@ -109,10 +109,10 @@ const ChatAssistant = ({ onBack }: { onBack: () => void }) => {
           <ArrowLeft className="w-6 h-6 text-primary" />
         </button>
         <div className="flex flex-col items-center">
-          <h1 className="text-xl font-bold text-slate-800">Assistant</h1>
+          <h1 className="text-xl font-bold text-slate-800">Trợ lý AI</h1>
           <div className="flex items-center space-x-1.5">
             <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Active</span>
+            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Sẵn sàng</span>
           </div>
         </div>
         <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center border border-gold/20">

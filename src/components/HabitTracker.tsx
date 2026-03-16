@@ -13,12 +13,12 @@ interface Habit {
 
 const HabitTracker = ({ onBack }: { onBack: () => void }) => {
   const [habits] = useState<Habit[]>([
-    { id: '1', name: 'Drink 2L Water', streak: 12, goal: 1, completed: [true, true, true, false, true, true, true], color: 'text-blue-500' },
-    { id: '2', name: 'Morning Meditation', streak: 5, goal: 1, completed: [false, true, true, true, true, true, false], color: 'text-primary' },
-    { id: '3', name: 'Read 30 pages', streak: 8, goal: 1, completed: [true, true, false, true, true, true, true], color: 'text-gold' },
+    { id: '1', name: 'Uống 2L nước', streak: 12, goal: 1, completed: [true, true, true, false, true, true, true], color: 'text-blue-500' },
+    { id: '2', name: 'Thiền buổi sáng', streak: 5, goal: 1, completed: [false, true, true, true, true, true, false], color: 'text-primary' },
+    { id: '3', name: 'Đọc 30 trang sách', streak: 8, goal: 1, completed: [true, true, false, true, true, true, true], color: 'text-gold' },
   ]);
 
-  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
   return (
     <div className="flex flex-col h-screen max-w-[390px] mx-auto bg-background text-slate-800 font-sans relative atmospheric-glow">
@@ -27,7 +27,7 @@ const HabitTracker = ({ onBack }: { onBack: () => void }) => {
         <button onClick={onBack} className="p-2.5 glass-card rounded-xl hover:bg-slate-50 transition-colors">
           <ArrowLeft className="w-6 h-6 text-primary" />
         </button>
-        <h1 className="text-xl font-bold text-slate-800">Habits</h1>
+        <h1 className="text-xl font-bold text-slate-800">Thói quen</h1>
         <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center border border-gold/20">
           <TrendingUp className="w-5 h-5 text-gold" />
         </div>
@@ -40,16 +40,16 @@ const HabitTracker = ({ onBack }: { onBack: () => void }) => {
           <div className="bg-white border border-slate-100 p-5 rounded-[24px] shadow-sm">
             <div className="flex items-center space-x-2.5 mb-3">
               <Flame className="w-4 h-4 text-primary" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Streak</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Chuỗi</span>
             </div>
-            <p className="text-2xl font-bold text-slate-800">24 <span className="text-xs text-slate-400">Days</span></p>
+            <p className="text-2xl font-bold text-slate-800">24 <span className="text-xs text-slate-400">Ngày</span></p>
           </div>
           <div className="bg-white border border-slate-100 p-5 rounded-[24px] shadow-sm">
             <div className="flex items-center space-x-2.5 mb-3">
               <Trophy className="w-4 h-4 text-gold" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Wins</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Kỷ lục</span>
             </div>
-            <p className="text-2xl font-bold text-slate-800">12 <span className="text-xs text-slate-400">Awards</span></p>
+            <p className="text-2xl font-bold text-slate-800">12 <span className="text-xs text-slate-400">Giải thưởng</span></p>
           </div>
         </div>
 
@@ -57,7 +57,7 @@ const HabitTracker = ({ onBack }: { onBack: () => void }) => {
         <div className="space-y-6 pb-32">
           <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400 flex items-center space-x-2.5 px-2">
             <Calendar className="w-4 h-4 text-gold" />
-            <span>Weekly Progress</span>
+            <span>Tiến độ tuần</span>
           </h2>
 
           {habits.map((habit) => (
